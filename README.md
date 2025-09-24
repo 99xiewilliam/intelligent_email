@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Email Copilot (Next.js)
 
-## Getting Started
+智能邮件指挥中心（前端）。基于 Next.js App Router + Tailwind + NextAuth。
 
-First, run the development server:
+## 快速开始
+
+1. 安装依赖
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm i
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. 配置环境变量
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+复制 `.env.example` 为 `.env.local`，按需填写：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXTAUTH_URL`、`NEXTAUTH_SECRET`
+- `GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`（可选）
+- `AZURE_AD_CLIENT_ID`、`AZURE_AD_CLIENT_SECRET`、`AZURE_AD_TENANT_ID`（可选）
+- `OPENAI_API_KEY`、`USE_OPENAI`（可选，摘要/行动项 API）
+- `NEXT_PUBLIC_DEMO_MODE`（true 允许演示免配置登录）
 
-## Learn More
+3. 启动开发
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+访问 `http://localhost:3000`。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 路由概览
 
-## Deploy on Vercel
+- `/` 未登录跳转登录；已登录跳转 `/inbox`
+- `/login` 登录页（Google/Azure/演示）
+- `/inbox` 收件箱列表（占位数据）
+- `/thread/[id]` 线程详情（摘要、行动项占位）
+- `/search` 语义搜索（占位）
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `POST /api/summarize` { text } → { summary }
+- `POST /api/actions` { text } → { actions }
+
+在 `.env.local` 设置 `USE_OPENAI=true` 且提供 `OPENAI_API_KEY` 即可使用 OpenAI；否则返回 Mock。
+
+## 说明
+
+- 当前仅为前端原型；实际邮件读取、向量检索、RAG 管道需要后端服务与邮箱 OAuth 集成。
+- 可作为浏览器扩展或独立 Web App 的 UI 基础。
